@@ -69,6 +69,64 @@ export type Database = {
         }
         Relationships: []
       }
+      gift_cards: {
+        Row: {
+          amount_cents: number
+          buyer_email: string
+          buyer_name: string
+          buyer_phone: string
+          code: string
+          created_at: string
+          id: string
+          lesson_count: number
+          lesson_type: string
+          lessons_used: number
+          note: string
+          order_token: string
+          paid_at: string | null
+          payment_method: string
+          payment_status: string
+          player_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents: number
+          buyer_email: string
+          buyer_name: string
+          buyer_phone?: string
+          code: string
+          created_at?: string
+          id?: string
+          lesson_count: number
+          lesson_type: string
+          lessons_used?: number
+          note?: string
+          order_token?: string
+          paid_at?: string | null
+          payment_method: string
+          payment_status?: string
+          player_name: string
+        }
+        Update: {
+          amount_cents?: number
+          buyer_email?: string
+          buyer_name?: string
+          buyer_phone?: string
+          code?: string
+          created_at?: string
+          id?: string
+          lesson_count?: number
+          lesson_type?: string
+          lessons_used?: number
+          note?: string
+          order_token?: string
+          paid_at?: string | null
+          payment_method?: string
+          payment_status?: string
+          player_name?: string
+        }
+        Relationships: []
+      }
       inquiries: {
         Row: {
           created_at: string
@@ -131,15 +189,58 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      create_gift_card: {
+        Args: {
+          _buyer_email: string
+          _buyer_name: string
+          _buyer_phone: string
+          _lesson_count: number
+          _lesson_type: string
+          _note: string
+          _payment_method: string
+          _player_name: string
+        }
+        Returns: Json
+      }
+      get_gift_card: { Args: { _order_token: string }; Returns: Json }
+      gift_card_amount_cents: {
+        Args: { _lesson_count: number; _lesson_type: string }
+        Returns: number
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -266,6 +367,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

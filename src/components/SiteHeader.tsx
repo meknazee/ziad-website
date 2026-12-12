@@ -11,6 +11,7 @@ const links = [
   { to: "/services", label: "Services" },
   { to: "/packages", label: "Packages" },
   { to: "/playbook", label: "playbook" },
+  { to: "/gift-cards", label: "gift cards" },
 ];
 
 export const SiteHeader = () => {
@@ -30,7 +31,7 @@ export const SiteHeader = () => {
           coach z
           <span className="text-muted-foreground font-sans text-xs ml-1 hidden sm:inline">/ tennis coach</span>
         </Link>
-        <nav className="hidden md:flex items-center gap-7 text-sm">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm whitespace-nowrap">
           {links.map((l) => (
             <NavLink
               key={l.to}
@@ -56,7 +57,7 @@ export const SiteHeader = () => {
           </button>
         </nav>
         <button
-          className="md:hidden p-3 -mr-2"
+          className="lg:hidden p-3 -mr-2"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -64,7 +65,7 @@ export const SiteHeader = () => {
         </button>
       </div>
       {open && (
-        <div className="md:hidden border-t border-border bg-background">
+        <div className="lg:hidden border-t border-border bg-background">
           <nav className="flex flex-col px-6 py-4 gap-1 text-base">
             {links.map((l) => (
               <NavLink

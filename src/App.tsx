@@ -14,6 +14,9 @@ import Book from "./pages/Book";
 import BookMeetingType from "./pages/BookMeetingType";
 import BookSuccess from "./pages/BookSuccess";
 import Auth from "./pages/Auth";
+import GiftCards from "./pages/GiftCards";
+import GiftCardOrder from "./pages/GiftCardOrder";
+import GiftCardsAdmin from "./pages/GiftCardsAdmin";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -41,6 +44,9 @@ const App = () => (
             <Route path="/book" element={<Book />} />
             <Route path="/book/success" element={<BookSuccess />} />
             <Route path="/book/:slug" element={<BookMeetingType />} />
+            <Route path="/gift-cards" element={<GiftCards />} />
+            <Route path="/gift-cards/admin" element={<GiftCardsAdmin />} />
+            <Route path="/gift-cards/order/:token" element={<GiftCardOrder />} />
             <Route path="/auth" element={<Auth />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

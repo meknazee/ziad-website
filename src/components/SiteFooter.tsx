@@ -36,6 +36,7 @@ export const SiteFooter = () => {
             <li><Link to="/about" className="hover:text-foreground">about</Link></li>
             <li><Link to="/services" className="hover:text-foreground">services</Link></li>
             <li><Link to="/packages" className="hover:text-foreground">packages</Link></li>
+            <li><Link to="/gift-cards" className="hover:text-foreground">holiday gift cards</Link></li>
             <li><Link to="/playbook" className="hover:text-foreground">the playbook</Link></li>
             <li><Link to="/book" className="hover:text-foreground">book a session</Link></li>
           </ul>
