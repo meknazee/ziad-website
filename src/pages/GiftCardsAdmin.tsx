@@ -71,7 +71,7 @@ const GiftCardsAdmin = () => {
   if (!user) {
     return (
       <Shell>
-        <h1 className="font-display text-4xl">gift codes</h1>
+        <h1 className="font-display text-4xl">gift cards</h1>
         <p className="mt-4 text-muted-foreground">this list is for coach z. sign in to see it.</p>
         <Link
           to="/auth?redirect=/gift-cards/admin"
@@ -86,7 +86,7 @@ const GiftCardsAdmin = () => {
   if (!isAdmin) {
     return (
       <Shell>
-        <h1 className="font-display text-4xl">gift codes</h1>
+        <h1 className="font-display text-4xl">gift cards</h1>
         <p className="mt-4 text-muted-foreground">
           you're signed in as {user.email}, which doesn't have access to this list.
         </p>
@@ -101,7 +101,7 @@ const GiftCardsAdmin = () => {
   const shown = (cards ?? []).filter(
     (c) =>
       !needle ||
-      [c.code, c.player_name, c.buyer_name, c.buyer_email].some((v) => v.toLowerCase().includes(needle)),
+      [c.player_name, c.player_email, c.buyer_name, c.buyer_email].some((v) => v.toLowerCase().includes(needle)),
   );
   const mutate = (id: string, patch: TablesUpdate<"gift_cards">) => update.mutate({ id, patch });
 
@@ -110,7 +110,7 @@ const GiftCardsAdmin = () => {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="text-xs uppercase tracking-[0.2em] text-accent">coach z only</span>
-          <h1 className="mt-2 font-display text-4xl">gift codes</h1>
+          <h1 className="mt-2 font-display text-4xl">gift cards</h1>
         </div>
         <div className="flex items-center gap-3">
           <input
@@ -126,8 +126,8 @@ const GiftCardsAdmin = () => {
                 { replace: true },
               )
             }
-            placeholder="search code or name"
-            aria-label="search code or name"
+            placeholder="search name or email"
+            aria-label="search name or email"
             className="w-56 rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary"
           />
           <button type="button" onClick={signOut} className={btn}>
@@ -137,9 +137,9 @@ const GiftCardsAdmin = () => {
       </div>
 
       {isLoading && <Loader2 className="mx-auto mt-16 h-6 w-6 animate-spin text-muted-foreground" />}
-      {isError && <p className="mt-10 text-destructive">couldn't load the gift codes. refresh to try again.</p>}
+      {isError && <p className="mt-10 text-destructive">couldn't load the gift cards. refresh to try again.</p>}
       {cards && shown.length === 0 && (
-        <p className="mt-10 text-muted-foreground">{cards.length ? "no gift codes match that search." : "no gift cards sold yet."}</p>
+        <p className="mt-10 text-muted-foreground">{cards.length ? "no gift cards match that search." : "no gift cards sold yet."}</p>
       )}
 
       <ul className="mt-8 space-y-4">
@@ -150,15 +150,16 @@ const GiftCardsAdmin = () => {
           const mail = `mailto:${c.buyer_email}?subject=${encodeURIComponent(
             `your coach z gift card for ${c.player_name} is ready`,
           )}&body=${encodeURIComponent(
-            `hi ${c.buyer_name},\n\nthank you — your payment is in and ${c.player_name}'s gift card is ready to print:\n${link}\n\ngift code: ${c.code}\n\nsee you on the court!\ncoach z`,
+            `hi ${c.buyer_name},\n\nthank you — your payment is in and ${c.player_name}'s gift card is ready to print:\n${link}\n\nto book, ${c.player_name} picks a time at cal.com/coach-ziad using ${c.player_email || "your email"}.\n\nsee you on the court!\ncoach z`,
           )}`;
           return (
             <li key={c.id} className="rounded-xl border border-border bg-card p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="font-mono text-lg font-semibold tracking-wider">{c.code}</p>
-                  <p className="mt-1 text-sm">
-                    <span className="font-medium">{c.player_name}</span> · {describeLessons(c.lesson_type, c.lesson_count)} ·{" "}
+                  <p className="font-display text-2xl leading-tight">{c.player_name}</p>
+                  <p className="mt-0.5 break-all text-sm text-muted-foreground">{c.player_email || "no player email on file"}</p>
+                  <p className="mt-2 text-sm">
+                    {describeLessons(c.lesson_type, c.lesson_count)} ·{" "}
                     {formatUsd(c.amount_cents)} by {c.payment_method}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
@@ -198,7 +199,7 @@ const GiftCardsAdmin = () => {
                     </span>
                     <button
                       type="button"
-                      aria-label={`undo a used lesson on ${c.code}`}
+                      aria-label={`undo a used lesson for ${c.player_name}`}
                       disabled={update.isPending || c.lessons_used <= 0}
                       onClick={() => mutate(c.id, { lessons_used: c.lessons_used - 1 })}
                       className={btn}

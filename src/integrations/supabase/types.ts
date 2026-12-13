@@ -86,6 +86,7 @@ export type Database = {
           paid_at: string | null
           payment_method: string
           payment_status: string
+          player_email: string
           player_name: string
         }
         ComputedFields: never
@@ -94,7 +95,7 @@ export type Database = {
           buyer_email: string
           buyer_name: string
           buyer_phone?: string
-          code: string
+          code?: string
           created_at?: string
           id?: string
           lesson_count: number
@@ -105,6 +106,7 @@ export type Database = {
           paid_at?: string | null
           payment_method: string
           payment_status?: string
+          player_email?: string
           player_name: string
         }
         Update: {
@@ -123,6 +125,7 @@ export type Database = {
           paid_at?: string | null
           payment_method?: string
           payment_status?: string
+          player_email?: string
           player_name?: string
         }
         Relationships: []
@@ -213,19 +216,34 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      create_gift_card: {
-        Args: {
-          _buyer_email: string
-          _buyer_name: string
-          _buyer_phone: string
-          _lesson_count: number
-          _lesson_type: string
-          _note: string
-          _payment_method: string
-          _player_name: string
-        }
-        Returns: Json
-      }
+      create_gift_card:
+        | {
+            Args: {
+              _buyer_email: string
+              _buyer_name: string
+              _buyer_phone: string
+              _lesson_count: number
+              _lesson_type: string
+              _note: string
+              _payment_method: string
+              _player_name: string
+            }
+            Returns: Json
+          }
+        | {
+            Args: {
+              _buyer_email: string
+              _buyer_name: string
+              _buyer_phone: string
+              _lesson_count: number
+              _lesson_type: string
+              _note: string
+              _payment_method: string
+              _player_email: string
+              _player_name: string
+            }
+            Returns: Json
+          }
       get_gift_card: { Args: { _order_token: string }; Returns: Json }
       gift_card_amount_cents: {
         Args: { _lesson_count: number; _lesson_type: string }

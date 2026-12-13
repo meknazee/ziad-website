@@ -3,7 +3,8 @@ import { CAL_URL } from "./cal";
 import { describeLessons } from "./gift-cards";
 
 export type GiftCardPdfData = {
-  code: string;
+  /** the email the player books with — how coach z matches a booking to the card */
+  playerEmail: string;
   playerName: string;
   buyerName: string;
   note: string;
@@ -129,18 +130,23 @@ export const buildGiftCardPdf = (d: GiftCardPdfData): jsPDF => {
     doc.text(`with love from ${d.buyerName}`, cx, y + 10, { align: "center" });
   }
 
-  // gift code
-  const boxW = 300;
+  // the email the player books with
+  const boxW = 380;
   const boxY = 398;
   doc.setFillColor(...COURT);
   doc.roundedRect(cx - boxW / 2, boxY, boxW, 62, 8, 8, "F");
   doc.setTextColor(...PAPER);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
-  doc.text("YOUR GIFT CODE", cx, boxY + 19, { align: "center", charSpace: 2 });
-  doc.setFont("courier", "bold");
-  doc.setFontSize(26);
-  doc.text(d.code, cx, boxY + 47, { align: "center", charSpace: 1.5 });
+  doc.text("BOOK WITH THIS EMAIL", cx, boxY + 19, { align: "center", charSpace: 2 });
+  doc.setFont("helvetica", "bold");
+  let emailSize = 20;
+  doc.setFontSize(emailSize);
+  while (doc.getTextWidth(d.playerEmail) > boxW - 32 && emailSize > 8) {
+    emailSize -= 1;
+    doc.setFontSize(emailSize);
+  }
+  doc.text(d.playerEmail, cx, boxY + 45, { align: "center" });
 
   // how to book
   doc.setTextColor(...INK);
@@ -151,7 +157,7 @@ export const buildGiftCardPdf = (d: GiftCardPdfData): jsPDF => {
   doc.setFontSize(10.5);
   doc.setTextColor(...MUTED);
   doc.text(
-    `1. go to ${CAL_URL.replace("https://", "")}   2. pick your lesson and a time   3. enter your gift code when booking`,
+    `1. go to ${CAL_URL.replace("https://", "")}   2. pick your lesson and a time   3. book with the email above`,
     cx,
     505,
     { align: "center" },

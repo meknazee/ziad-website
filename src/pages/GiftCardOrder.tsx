@@ -33,13 +33,13 @@ const GiftCardOrder = () => {
     try {
       const { buildGiftCardPdf } = await import("@/lib/gift-card-pdf");
       buildGiftCardPdf({
-        code: order.code,
+        playerEmail: order.player_email || order.buyer_email,
         playerName: order.player_name,
         buyerName: order.buyer_name,
         note: order.note,
         lessonType: order.lesson_type,
         lessonCount: order.lesson_count,
-      }).save(`coach-z-gift-card-${order.code}.pdf`);
+      }).save(`coach-z-gift-card-${order.player_name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "player"}.pdf`);
     } catch {
       toast({ title: "couldn't make the pdf", description: "please try again.", variant: "destructive" });
     } finally {
@@ -101,8 +101,14 @@ const GiftCardOrder = () => {
               <dd className="text-right font-medium">{describeLessons(order.lesson_type, order.lesson_count)}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-muted-foreground">gift code</dt>
-              <dd className="text-right font-mono font-semibold tracking-wider">{order.code}</dd>
+              <dt className="text-muted-foreground">player's email</dt>
+              <dd className="break-all text-right font-medium">{order.player_email || "—"}</dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-muted-foreground">from</dt>
+              <dd className="break-all text-right font-medium">
+                {order.buyer_name} · {order.buyer_email}
+              </dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3">
               <dt className="text-muted-foreground">total</dt>
@@ -129,7 +135,7 @@ const GiftCardOrder = () => {
                 )}
               </li>
               <li>
-                write the gift code <strong className="font-mono">{order.code}</strong> in the payment note, so coach z can match it.
+                write <strong>gift card for {order.player_name}</strong> and your email <strong className="break-all">{order.buyer_email}</strong> in the payment note, so coach z can match it.
               </li>
               <li>
                 save this page's link. once coach z confirms the payment, the printable gift card appears right here.
@@ -158,7 +164,7 @@ const GiftCardOrder = () => {
               <a href={CAL_URL} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4">
                 {CAL_URL.replace("https://", "")}
               </a>{" "}
-              and enters the gift code <span className="font-mono text-foreground">{order.code}</span> when booking.
+              using the email <span className="break-all font-medium text-foreground">{order.player_email || order.buyer_email}</span> — that's how coach z matches the booking to this gift card.
               {order.lesson_count > 1 && ` lessons used so far: ${order.lessons_used} of ${order.lesson_count}.`}
             </p>
           </div>

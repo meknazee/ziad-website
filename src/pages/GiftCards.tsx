@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
-import { z } from "zod";
+import type { z } from "zod";
 import { Check, Gift, Loader2, Printer, CalendarCheck, Snowflake } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { CoachAvatar } from "@/components/CoachAvatar";
@@ -13,6 +13,7 @@ import {
   formatUsd,
   getLessonType,
   giftCardAmountCents,
+  giftCardOrderSchema as schema,
   giftCardSavingsCents,
   lessonTypes,
   type CardSize,
@@ -20,21 +21,13 @@ import {
   type PaymentMethod,
 } from "@/lib/gift-cards";
 
-const schema = z.object({
-  player_name: z.string().trim().min(1, "add the player's name").max(60, "player's name is too long"),
-  note: z.string().trim().max(200, "keep the note under 200 characters"),
-  buyer_name: z.string().trim().min(1, "add your name").max(80, "your name is too long"),
-  buyer_email: z.string().trim().email("add a valid email").max(200),
-  buyer_phone: z.string().trim().max(30, "phone number is too long"),
-});
-
 const inputCls =
   "w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-ring/20";
 
 const steps = [
   { icon: Gift, title: "pick the gift", text: "one, three or six lessons — private or semi-private." },
-  { icon: Printer, title: "print the card", text: "a festive card with the player's name and a unique gift code." },
-  { icon: CalendarCheck, title: "they book", text: "the player picks a time online and enters the gift code." },
+  { icon: Printer, title: "print the card", text: "a festive card with the player's name, ready once your payment is in." },
+  { icon: CalendarCheck, title: "they book", text: "the player picks a time online, using their own email." },
 ];
 
 const GiftCards = () => {
@@ -53,7 +46,7 @@ const GiftCards = () => {
       { replace: true, preventScrollReset: true },
     );
 
-  const [form, setForm] = useState({ player_name: "", note: "", buyer_name: "", buyer_email: "", buyer_phone: "" });
+  const [form, setForm] = useState({ player_name: "", player_email: "", note: "", buyer_name: "", buyer_email: "", buyer_phone: "" });
   const [method, setMethod] = useState<PaymentMethod>("zelle");
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -70,11 +63,12 @@ const GiftCards = () => {
         _buyer_email: values.buyer_email,
         _buyer_phone: values.buyer_phone,
         _player_name: values.player_name,
+        _player_email: values.player_email,
         _note: values.note,
         _payment_method: method,
       });
       if (error) throw error;
-      return data as { order_token: string; code: string };
+      return data as { order_token: string };
     },
     onSuccess: (data) => navigate(`/gift-cards/order/${data.order_token}`),
     onError: () =>
@@ -196,8 +190,9 @@ const GiftCards = () => {
                 <input className={inputCls} value={form.player_name} onChange={set("player_name")} maxLength={60} required />
               </label>
               <label className="block text-sm">
-                <span className="mb-1.5 block font-medium">your name</span>
-                <input className={inputCls} value={form.buyer_name} onChange={set("buyer_name")} maxLength={80} autoComplete="name" required />
+                <span className="mb-1.5 block font-medium">player's email</span>
+                <input className={inputCls} type="email" value={form.player_email} onChange={set("player_email")} maxLength={200} required />
+                <span className="mt-1.5 block text-xs text-muted-foreground">the player books their lessons with this email.</span>
               </label>
               <label className="block text-sm sm:col-span-2">
                 <span className="mb-1.5 flex justify-between font-medium">
@@ -207,10 +202,14 @@ const GiftCards = () => {
                 <textarea className={inputCls} rows={3} value={form.note} onChange={set("note")} maxLength={200} />
               </label>
               <label className="block text-sm">
-                <span className="mb-1.5 block font-medium">your email</span>
-                <input className={inputCls} type="email" value={form.buyer_email} onChange={set("buyer_email")} autoComplete="email" required />
+                <span className="mb-1.5 block font-medium">your name</span>
+                <input className={inputCls} value={form.buyer_name} onChange={set("buyer_name")} maxLength={80} autoComplete="name" required />
               </label>
               <label className="block text-sm">
+                <span className="mb-1.5 block font-medium">your email</span>
+                <input className={inputCls} type="email" value={form.buyer_email} onChange={set("buyer_email")} maxLength={200} autoComplete="email" required />
+              </label>
+              <label className="block text-sm sm:col-span-2">
                 <span className="mb-1.5 block font-medium">your phone (optional)</span>
                 <input className={inputCls} type="tel" value={form.buyer_phone} onChange={set("buyer_phone")} maxLength={30} autoComplete="tel" />
               </label>

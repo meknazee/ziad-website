@@ -1,5 +1,7 @@
 /** holiday gift cards: lesson rates, card sizes and pricing. the database repeats this pricing and is the source of truth for what is charged. */
 
+import { z } from "zod";
+
 export type LessonTypeSlug = "private-60" | "private-90" | "semi-private-60";
 
 export type LessonType = {
@@ -53,15 +55,27 @@ export const describeLessons = (slug: string, count: number): string => {
 };
 
 export type GiftCardOrder = {
-  code: string;
   lesson_type: string;
   lesson_count: number;
   amount_cents: number;
   buyer_name: string;
+  buyer_email: string;
   player_name: string;
+  /** empty on orders placed before the player's email was collected */
+  player_email: string;
   note: string;
   payment_method: PaymentMethod;
   payment_status: "awaiting_payment" | "paid" | "cancelled";
   lessons_used: number;
   created_at: string;
 };
+
+/** who the gift card is from and for: coach z matches payments and bookings on these, so all four are required. */
+export const giftCardOrderSchema = z.object({
+  player_name: z.string().trim().min(1, "add the player's name").max(60, "player's name is too long"),
+  player_email: z.string().trim().email("add the player's email").max(200),
+  note: z.string().trim().max(200, "keep the note under 200 characters"),
+  buyer_name: z.string().trim().min(1, "add your name").max(80, "your name is too long"),
+  buyer_email: z.string().trim().email("add your email").max(200),
+  buyer_phone: z.string().trim().max(30, "phone number is too long"),
+});
