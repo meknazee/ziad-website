@@ -55,7 +55,6 @@ const text = {
 const codeStyle = {
   fontFamily: 'Courier, monospace',
   fontSize: '22px',
-  fontFamily: 'Fraunces, Georgia, serif',
   fontWeight: 'bold' as const,
   color: 'hsl(150, 15%, 14%)',
   margin: '0 0 30px',
