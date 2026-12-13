@@ -7,3 +7,7 @@
 - Tests run with `bunx vitest run` (vitest 3, since the project is on Vite 5).
 - Gift card PDFs encode the shared CAL_URL as a vector QR and clickable link; keep both tied to the same URL so print and digital bookings agree.
 - Receipt generation lives in `src/lib/gift-card-receipt.ts` and requires paid status; email remains an explicit mailto until a sender domain is configured, so never claim automatic delivery before it is wired and checked.
+
+## Email
+- Authentication emails use the scaffolded managed `auth-email-hook` and SDK handler; redeploy it after template edits. Why: the platform owns caller verification and delivery, not a local queue.
+- Keep auth email copy lowercase and styles aligned with the site, with a white Body and web-safe font fallbacks. Why: email clients need a consistent, readable brand presentation.

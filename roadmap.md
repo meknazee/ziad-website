@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Set up managed email infrastructure, scaffold branded auth emails and deploy the auth email hook for notify.coachziad.com.
 - [x] Simplify the almost-there page to payment instructions only; remove the request to save its link.
 - [ ] Add the promised receipt and printable-card email message once email sending is configured and verified.
 - [x] Add and verify a booking link, QR code, short instructions and closing line on the printable gift card.
