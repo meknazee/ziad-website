@@ -135,7 +135,7 @@ const GiftCardOrder = () => {
                 )}
               </li>
               <li>
-                write <strong>gift card for {order.player_name}</strong> and your email <strong className="break-all">{order.buyer_email}</strong> in the payment note, so coach z can match it.
+                write <strong>gift card for {order.player_name}</strong> in the payment note.
               </li>
             </ol>
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
