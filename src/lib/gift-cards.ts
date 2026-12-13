@@ -26,8 +26,8 @@ export type PaymentMethod = "zelle" | "venmo";
  * and the page says coach z will send it by email instead.
  */
 export const paymentDetails: Record<PaymentMethod, string | null> = {
-  zelle: null,
-  venmo: null,
+  zelle: "coachziad23",
+  venmo: "@coach-ziad",
 };
 
 export const getLessonType = (slug: string): LessonType | undefined =>
