@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 import { describeLessons, formatUsd } from "@/lib/gift-cards";
+import { giftCardReceiptMailto } from "@/lib/gift-card-receipt";
 import type { Tables, TablesUpdate } from "@/integrations/supabase/types";
 
 type Card = Tables<"gift_cards">;
@@ -147,11 +148,7 @@ const GiftCardsAdmin = () => {
           const s = statusLabel(c);
           const paid = c.payment_status === "paid";
           const link = `${window.location.origin}/gift-cards/order/${c.order_token}`;
-          const mail = `mailto:${c.buyer_email}?subject=${encodeURIComponent(
-            `your coach z gift card for ${c.player_name} is ready`,
-          )}&body=${encodeURIComponent(
-            `hi ${c.buyer_name},\n\nthank you — your payment is in and ${c.player_name}'s gift card is ready to print:\n${link}\n\nto book, ${c.player_name} picks a time at cal.com/coach-ziad using ${c.player_email || "your email"}.\n\nsee you on the court!\ncoach z`,
-          )}`;
+          const mail = giftCardReceiptMailto(c, link);
           return (
             <li key={c.id} className="rounded-xl border border-border bg-card p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -215,9 +212,9 @@ const GiftCardsAdmin = () => {
                       <Plus className="h-3.5 w-3.5" />
                       mark a lesson used
                     </button>
-                    <a href={mail} className={btn}>
+                    <a href={mail!} className={btn}>
                       <Mail className="h-3.5 w-3.5" />
-                      email the gift card
+                      email receipt + gift card
                     </a>
                     {c.lessons_used === 0 && (
                       <button

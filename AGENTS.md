@@ -5,3 +5,5 @@
 - Pricing lives in `src/lib/gift-cards.ts` and is mirrored in `gift_card_amount_cents` (SQL); change both together and keep `gift-cards.test.ts` passing.
 - Admin access is the `admin` row in `user_roles`, auto-assigned by the `assign_coach_admin` trigger to one confirmed email. Why: never check admin by email in the browser.
 - Tests run with `bunx vitest run` (vitest 3, since the project is on Vite 5).
+- Gift card PDFs encode the shared CAL_URL as a vector QR and clickable link; keep both tied to the same URL so print and digital bookings agree.
+- Receipt generation lives in `src/lib/gift-card-receipt.ts` and requires paid status; email remains an explicit mailto until a sender domain is configured, so never claim automatic delivery before it is wired and checked.

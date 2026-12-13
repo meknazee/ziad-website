@@ -1,4 +1,5 @@
 import { jsPDF } from "jspdf";
+import QRCode from "qrcode";
 import { CAL_URL } from "./cal";
 import { describeLessons } from "./gift-cards";
 
@@ -79,7 +80,7 @@ export const buildGiftCardPdf = (d: GiftCardPdfData): jsPDF => {
   doc.setTextColor(...CLAY);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
-  doc.text("HOLIDAY GIFT CARD  ·  COACH Z TENNIS", cx, 104, { align: "center", charSpace: 2.5 });
+  doc.text("holiday gift card  ·  coach z tennis", cx, 104, { align: "center", charSpace: 2.5 });
 
   doc.setTextColor(...MUTED);
   doc.setFont("times", "italic");
@@ -138,7 +139,7 @@ export const buildGiftCardPdf = (d: GiftCardPdfData): jsPDF => {
   doc.setTextColor(...PAPER);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
-  doc.text("BOOK WITH THIS EMAIL", cx, boxY + 19, { align: "center", charSpace: 2 });
+  doc.text("book with this email", cx, boxY + 19, { align: "center", charSpace: 2 });
   doc.setFont("helvetica", "bold");
   let emailSize = 20;
   doc.setFontSize(emailSize);
@@ -148,22 +149,41 @@ export const buildGiftCardPdf = (d: GiftCardPdfData): jsPDF => {
   }
   doc.text(d.playerEmail, cx, boxY + 45, { align: "center" });
 
-  // how to book
+  // vector QR with a four-module quiet zone, crisp at any print resolution
+  const qr = QRCode.create(CAL_URL, { errorCorrectionLevel: "M" });
+  const qrX = 626;
+  const qrY = 466;
+  const qrSize = 70;
+  const cell = qrSize / (qr.modules.size + 8);
+  doc.setFillColor(255, 255, 255);
+  doc.rect(qrX, qrY, qrSize, qrSize, "F");
+  doc.setFillColor(...INK);
+  for (let row = 0; row < qr.modules.size; row++) {
+    for (let col = 0; col < qr.modules.size; col++) {
+      if (qr.modules.get(row, col)) {
+        doc.rect(qrX + (col + 4) * cell, qrY + (row + 4) * cell, cell, cell, "F");
+      }
+    }
+  }
+  doc.link(qrX, qrY, qrSize, qrSize, { url: CAL_URL });
+
+  // a clickable booking link alongside short print-friendly instructions
   doc.setTextColor(...INK);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
-  doc.text("how to book your lessons", cx, 488, { align: "center" });
+  doc.text("how to book your lessons", 150, 480);
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(10.5);
+  doc.setFontSize(10);
   doc.setTextColor(...MUTED);
-  doc.text(
-    `1. go to ${CAL_URL.replace("https://", "")}   2. pick your lesson and a time   3. book with the email above`,
-    cx,
-    505,
-    { align: "center" },
-  );
+  doc.textWithLink(`1. visit ${CAL_URL.replace("https://", "")} or scan the qr code.`, 150, 497, { url: CAL_URL });
+  doc.text("2. choose your lesson type, then an available date and time.", 150, 513);
+  doc.text("3. use the email above and complete your booking.", 150, 529);
   doc.setFontSize(9);
-  doc.text("lessons only  ·  coachziad.com  ·  contactme@coachziad.com", cx, 532, { align: "center" });
+  doc.text("lessons only  ·  coachziad.com  ·  contactme@coachziad.com", cx, 540, { align: "center" });
+  doc.setFont("times", "bolditalic");
+  doc.setFontSize(13);
+  doc.setTextColor(...COURT);
+  doc.text("see you on the court!", cx, 556, { align: "center" });
 
   return doc;
 };
