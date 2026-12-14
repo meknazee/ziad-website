@@ -88,6 +88,8 @@ export type Database = {
           payment_status: string
           player_email: string
           player_name: string
+          receipt_email_id: string | null
+          receipt_sent_at: string | null
         }
         ComputedFields: never
         Insert: {
@@ -108,6 +110,8 @@ export type Database = {
           payment_status?: string
           player_email?: string
           player_name: string
+          receipt_email_id?: string | null
+          receipt_sent_at?: string | null
         }
         Update: {
           amount_cents?: number
@@ -127,6 +131,8 @@ export type Database = {
           payment_status?: string
           player_email?: string
           player_name?: string
+          receipt_email_id?: string | null
+          receipt_sent_at?: string | null
         }
         Relationships: []
       }

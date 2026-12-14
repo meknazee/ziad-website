@@ -3,10 +3,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Mail, Minus, Plus } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { supabase } from "@/integrations/supabase/client";
+import { FunctionsHttpError } from "@supabase/supabase-js";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 import { describeLessons, formatUsd } from "@/lib/gift-cards";
-import { giftCardReceiptMailto } from "@/lib/gift-card-receipt";
 import type { Tables, TablesUpdate } from "@/integrations/supabase/types";
 
 type Card = Tables<"gift_cards">;
@@ -59,6 +59,23 @@ const GiftCardsAdmin = () => {
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["gift-cards-admin"] }),
     onError: () => toast({ title: "couldn't save that change", description: "please try again.", variant: "destructive" }),
+  });
+
+  const email = useMutation({
+    mutationFn: async ({ id, confirmPayment = false }: { id: string; confirmPayment?: boolean }) => {
+      const { data, error } = await supabase.functions.invoke("gift-card-email", { body: { id, confirmPayment } });
+      if (error) {
+        if (error instanceof FunctionsHttpError) {
+          const details = await error.context.json().catch(() => null);
+          throw new Error(details?.error ?? "couldn't send the receipt email");
+        }
+        throw error;
+      }
+      return data;
+    },
+    onSuccess: () => toast({ title: "receipt + printable gift card sent" }),
+    onError: (error: Error) => toast({ title: "check the receipt email", description: error.message, variant: "destructive" }),
+    onSettled: () => qc.invalidateQueries({ queryKey: ["gift-cards-admin"] }),
   });
 
   if (loading || (user && roleLoading)) {
@@ -147,8 +164,6 @@ const GiftCardsAdmin = () => {
         {shown.map((c) => {
           const s = statusLabel(c);
           const paid = c.payment_status === "paid";
-          const link = `${window.location.origin}/gift-cards/order/${c.order_token}`;
-          const mail = giftCardReceiptMailto(c, link);
           return (
             <li key={c.id} className="rounded-xl border border-border bg-card p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -173,8 +188,8 @@ const GiftCardsAdmin = () => {
                   <>
                     <button
                       type="button"
-                      disabled={update.isPending}
-                      onClick={() => mutate(c.id, { payment_status: "paid", paid_at: new Date().toISOString() })}
+                      disabled={update.isPending || email.isPending}
+                      onClick={() => email.mutate({ id: c.id, confirmPayment: true })}
                       className="rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition hover:bg-primary/90 disabled:opacity-40"
                     >
                       mark as paid
@@ -212,10 +227,14 @@ const GiftCardsAdmin = () => {
                       <Plus className="h-3.5 w-3.5" />
                       mark a lesson used
                     </button>
-                    <a href={mail!} className={btn}>
-                      <Mail className="h-3.5 w-3.5" />
-                      email receipt + gift card
-                    </a>
+                    {c.receipt_sent_at ? (
+                      <span className="text-xs text-primary">receipt + gift card emailed</span>
+                    ) : (
+                      <button type="button" disabled={email.isPending} onClick={() => email.mutate({ id: c.id })} className={btn}>
+                        <Mail className="h-3.5 w-3.5" />
+                        email receipt + gift card
+                      </button>
+                    )}
                     {c.lessons_used === 0 && (
                       <button
                         type="button"

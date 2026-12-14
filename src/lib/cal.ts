@@ -1,4 +1,5 @@
-export const CAL_URL = "https://cal.com/coach-ziad";
+import { CAL_URL } from "../../supabase/functions/_shared/gift-card-content";
+export { CAL_URL };
 export const CAL_LINK = "coach-ziad";
 
 const SCRIPT_SRC = "https://app.cal.com/embed/embed.js";

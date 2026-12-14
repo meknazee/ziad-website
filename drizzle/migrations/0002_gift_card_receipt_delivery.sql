@@ -1,0 +1,1 @@
+alter table public.gift_cards add column receipt_sent_at timestamptz, add column receipt_email_id text; comment on column public.gift_cards.receipt_sent_at is 'Recorded after Resend accepts the payment receipt and printable gift card email.';

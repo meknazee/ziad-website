@@ -139,7 +139,7 @@ const GiftCardOrder = () => {
               </li>
             </ol>
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-              once your payment is received and confirmed, coach z will take care of the rest.
+              once coach z receives and confirms your payment, you'll receive an email with your receipt and printable gift card.
             </p>
           </div>
         )}

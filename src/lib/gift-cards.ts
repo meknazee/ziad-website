@@ -44,15 +44,7 @@ export const giftCardAmountCents = (slug: LessonTypeSlug, count: CardSize): numb
 export const giftCardSavingsCents = (slug: LessonTypeSlug, count: CardSize): number =>
   getLessonType(slug)!.rateCents * (count - paidLessons(count));
 
-export const formatUsd = (cents: number): string =>
-  `$${(cents / 100).toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
-
-/** e.g. "3 private lessons · 60 min" */
-export const describeLessons = (slug: string, count: number): string => {
-  const t = getLessonType(slug);
-  if (!t) return `${count} lessons`;
-  return `${count} ${t.label}${count === 1 ? "" : "s"} · ${t.duration}`;
-};
+export { formatUsd, describeLessons } from "../../supabase/functions/_shared/gift-card-content";
 
 export type GiftCardOrder = {
   lesson_type: string;
