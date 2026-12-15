@@ -1,6 +1,7 @@
 import { jsPDF } from "jspdf";
 import QRCode from "qrcode";
-import { CAL_URL, describeLessons } from "./gift-card-content.ts";
+import { COACH_AVATAR_JPEG } from "./gift-card-avatar.ts";
+import { AVAILABILITY_TERM, CAL_URL, describeLessons } from "./gift-card-content.ts";
 
 export type GiftCardPdfData = {
   /** the email the player books with — how coach z matches a booking to the card */
@@ -65,15 +66,24 @@ export const buildGiftCardPdf = (d: GiftCardPdfData): jsPDF => {
 
   // festive corners
   doc.setDrawColor(...COURT);
-  snowflake(doc, 98, 100, 22);
   snowflake(doc, W - 98, H - 100, 22);
   doc.setDrawColor(...CLAY);
-  snowflake(doc, 142, 76, 9);
-  snowflake(doc, 76, 146, 11);
+  snowflake(doc, 148, 74, 9);
+  snowflake(doc, 76, 152, 11);
   snowflake(doc, W - 142, H - 76, 9);
   snowflake(doc, W - 76, H - 146, 11);
   tennisBall(doc, W - 100, 100, 20);
   tennisBall(doc, 100, H - 100, 20);
+
+  // coach z's avatar, top left: portrait, paper gap, court-green ring (as on the site)
+  const ax = 100, ay = 100, ar = 29;
+  doc.addImage(COACH_AVATAR_JPEG, "JPEG", ax - ar, ay - ar, ar * 2, ar * 2);
+  doc.setDrawColor(...PAPER);
+  doc.setLineWidth(2.5);
+  doc.circle(ax, ay, ar + 0.6, "S");
+  doc.setDrawColor(...COURT);
+  doc.setLineWidth(1.6);
+  doc.circle(ax, ay, ar + 2.8, "S");
 
   // heading
   doc.setTextColor(...CLAY);
@@ -132,7 +142,7 @@ export const buildGiftCardPdf = (d: GiftCardPdfData): jsPDF => {
 
   // the email the player books with
   const boxW = 380;
-  const boxY = 398;
+  const boxY = 384;
   doc.setFillColor(...COURT);
   doc.roundedRect(cx - boxW / 2, boxY, boxW, 62, 8, 8, "F");
   doc.setTextColor(...PAPER);
@@ -150,8 +160,8 @@ export const buildGiftCardPdf = (d: GiftCardPdfData): jsPDF => {
 
   // vector QR with a four-module quiet zone, crisp at any print resolution
   const qr = QRCode.create(CAL_URL, { errorCorrectionLevel: "M" });
-  const qrX = 626;
-  const qrY = 466;
+  const qrX = 600;
+  const qrY = 452;
   const qrSize = 70;
   const cell = qrSize / (qr.modules.size + 8);
   doc.setFillColor(255, 255, 255);
@@ -170,19 +180,19 @@ export const buildGiftCardPdf = (d: GiftCardPdfData): jsPDF => {
   doc.setTextColor(...INK);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
-  doc.text("how to book your lessons", 150, 480);
+  doc.text("how to book your lessons", 150, 466);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.setTextColor(...MUTED);
-  doc.textWithLink(`1. visit ${CAL_URL.replace("https://", "")} or scan the qr code.`, 150, 497, { url: CAL_URL });
-  doc.text("2. choose your lesson type, then an available date and time.", 150, 513);
-  doc.text("3. use the email above and complete your booking.", 150, 529);
-  doc.setFontSize(9);
-  doc.text("lessons only  ·  coachziad.com  ·  contactme@coachziad.com", cx, 540, { align: "center" });
+  doc.textWithLink(`1. visit ${CAL_URL.replace("https://", "")} or scan the qr code.`, 150, 483, { url: CAL_URL });
+  doc.text("2. choose your lesson type, then an available date and time.", 150, 499);
+  doc.text("3. use the email above and complete your booking.", 150, 515);
+  doc.setFontSize(8);
+  doc.text(`${AVAILABILITY_TERM.replace(/\.$/, "")}  ·  valid 6 months  ·  24h notice to reschedule  ·  contactme@coachziad.com`, cx, 533, { align: "center" });
   doc.setFont("times", "bolditalic");
   doc.setFontSize(13);
   doc.setTextColor(...COURT);
-  doc.text("see you on the court!", cx, 556, { align: "center" });
+  doc.text("see you on the court!", cx, 551, { align: "center" });
 
   return doc;
 };

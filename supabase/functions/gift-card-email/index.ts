@@ -65,7 +65,7 @@ Deno.serve(async (req) => {
       body: JSON.stringify({
         from: "coach z <contactme@coachziad.com>", reply_to: "contactme@coachziad.com",
         to: [receipt.recipient], subject: receipt.subject, text: receipt.body,
-        html: `<div style="background:#ffffff;color:#285341;font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:24px"><h1 style="font-family:Georgia,serif;font-size:28px">your gift of tennis is ready.</h1><p style="white-space:pre-line;line-height:1.6">${escape(receipt.body)}</p><p><a href="${link}" style="color:#285341">open your printable gift card</a></p></div>`,
+        html: `<div style="background:#ffffff;color:#285341;font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:auto;padding:24px"><h1 style="font-family:Georgia,serif;font-size:28px;font-weight:normal">your gift of tennis is ready.</h1><p style="white-space:pre-line;line-height:1.6">${escape(receipt.message)}</p><p><a href="${link}" style="color:#285341">open your printable gift card</a></p><hr style="border:none;border-top:1px solid #d9d4c7;margin:28px 0 20px"><h2 style="font-family:Georgia,serif;font-size:16px;font-weight:normal;margin:0 0 10px">terms &amp; conditions</h2><ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:#4d5a54">${receipt.terms.map(t => `<li style="margin-bottom:6px"><strong style="color:#285341">${escape(t.title)}:</strong> ${escape(t.text)}</li>`).join("")}</ul><p style="white-space:pre-line;line-height:1.6;margin-top:28px">${escape(receipt.signoff)}</p></div>`,
         attachments: [{ filename: "coach-z-gift-card.pdf", content }],
       }),
     });

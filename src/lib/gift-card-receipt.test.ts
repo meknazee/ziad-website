@@ -21,4 +21,15 @@ describe("gift card receipt eligibility", () => {
     expect(buildGiftCardReceipt(order, url)?.recipient).toBe("sam@example.com");
     expect(giftCardReceiptMailto(order, url)?.split("?")[0]).toBe("mailto:sam%40example.com");
   });
+
+  it("states the terms, including availability, and still ends with the sign-off", () => {
+    const receipt = buildGiftCardReceipt(order, url)!;
+    expect(receipt.body).toContain("terms & conditions:");
+    expect(receipt.body).toContain("bookings are subject to court and coach's availability.");
+    expect(receipt.terms.map((t) => t.title)).toEqual([
+      "booking & redemption", "availability", "validity",
+      "rescheduling & cancellations", "weather & coach reschedules", "refunds & transfers",
+    ]);
+    expect(receipt.body.endsWith("see you on the court!")).toBe(true);
+  });
 });

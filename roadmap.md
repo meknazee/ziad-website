@@ -5,3 +5,4 @@
 - [x] Add and verify a booking link, QR code, short instructions and closing line on the printable gift card.
 - [x] Prepare the payment-confirmed receipt email with purchase details and the private printable-card link (manual email action).
 - [ ] Deploy and verify admin-only payment confirmation and Resend sending, duplicate prevention, and receipt retry controls.
+- [x] Add Coach Z's avatar to the printable gift card and terms & conditions (incl. court and coach availability) to the receipt email.

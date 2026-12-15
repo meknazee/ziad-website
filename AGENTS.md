@@ -7,6 +7,7 @@
 - Tests run with `bunx vitest run` (vitest 3, since the project is on Vite 5).
 - Gift card PDFs encode the shared CAL_URL as a vector QR and clickable link; keep both tied to the same URL so print and digital bookings agree.
 - Receipt and PDF content live in `supabase/functions/_shared/gift-card-*.ts`, re-exported by browser helpers; share content so attached and downloaded cards match.
+- Gift card terms are one list in `_shared/gift-card-content.ts`, used by the receipt text, the email HTML and the card footer; the card avatar is an embedded JPEG in `_shared/gift-card-avatar.ts`. Why: emailed and downloaded cards must match with no network fetch.
 - Payment confirmation and receipt sending use the admin-authenticated `gift-card-email` function through Resend's connector gateway; record receipt_sent_at and use a stable order idempotency key to prevent duplicates and allow failed sends to retry.
 
 ## Email
