@@ -6,3 +6,4 @@
 - [x] Prepare the payment-confirmed receipt email with purchase details and the private printable-card link (manual email action).
 - [ ] Deploy and verify admin-only payment confirmation and Resend sending, duplicate prevention, and receipt retry controls.
 - [x] Add Coach Z's avatar to the printable gift card and terms & conditions (incl. court and coach availability) to the receipt email.
+- [ ] Redeploy gift-card-email so emailed cards get the final spacing (deploy failed with a platform internal error on 2026-12-15; the earlier deploy already has the avatar and terms).
