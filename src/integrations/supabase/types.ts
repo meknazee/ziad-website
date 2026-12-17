@@ -69,6 +69,76 @@ export type Database = {
         }
         Relationships: []
       }
+      client_packages: {
+        Row: {
+          amount_cents: number
+          category: string
+          client_email: string
+          client_name: string
+          client_phone: string
+          coach_notes: string
+          created_at: string
+          expires_on: string | null
+          id: string
+          last_update_email_id: string | null
+          last_update_sent_at: string | null
+          package_name: string
+          payment_method: string
+          player_name: string
+          purchased_on: string
+          session_minutes: number
+          sessions_total: number
+          sessions_used_at_start: number
+          status: string
+          upcoming_focus: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents?: number
+          category?: string
+          client_email: string
+          client_name: string
+          client_phone?: string
+          coach_notes?: string
+          created_at?: string
+          expires_on?: string | null
+          id?: string
+          last_update_email_id?: string | null
+          last_update_sent_at?: string | null
+          package_name: string
+          payment_method?: string
+          player_name?: string
+          purchased_on?: string
+          session_minutes?: number
+          sessions_total: number
+          sessions_used_at_start?: number
+          status?: string
+          upcoming_focus?: string
+        }
+        Update: {
+          amount_cents?: number
+          category?: string
+          client_email?: string
+          client_name?: string
+          client_phone?: string
+          coach_notes?: string
+          created_at?: string
+          expires_on?: string | null
+          id?: string
+          last_update_email_id?: string | null
+          last_update_sent_at?: string | null
+          package_name?: string
+          payment_method?: string
+          player_name?: string
+          purchased_on?: string
+          session_minutes?: number
+          sessions_total?: number
+          sessions_used_at_start?: number
+          status?: string
+          upcoming_focus?: string
+        }
+        Relationships: []
+      }
       gift_cards: {
         Row: {
           amount_cents: number
@@ -172,6 +242,39 @@ export type Database = {
           status?: string
         }
         Relationships: []
+      }
+      package_sessions: {
+        Row: {
+          created_at: string
+          id: string
+          package_id: string
+          session_date: string
+          worked_on: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          package_id: string
+          session_date?: string
+          worked_on?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          package_id?: string
+          session_date?: string
+          worked_on?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "package_sessions_package_id_fkey"
+            columns: ["package_id"]
+            isOneToOne: false
+            referencedRelation: "client_packages"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
