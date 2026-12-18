@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPackageUpdate, packagePresets, packageState, recentWork, sessionsRemaining, toItems, validUntil } from "./client-packages";
+import { buildPackageUpdate, packagePresets, packageState, recentWork, sessionsUsed, sessionsRemaining, toItems, validUntil } from "./client-packages";
 
 const pkg = {
   client_name: "Dana Whitfield", client_email: "dana@example.com", player_name: "Leo Whitfield",
@@ -17,6 +17,13 @@ describe("client packages", () => {
     expect(sessionsRemaining(24, 9)).toBe(15);
     expect(sessionsRemaining(12, 12)).toBe(0);
     expect(sessionsRemaining(12, 13)).toBe(0);
+  });
+  it("preserves the spreadsheet's half-session balance in counts and emails", () => {
+    const used = sessionsUsed({ sessions_used_at_start: 26, fractional_sessions_used: 0.5, package_sessions: [] });
+    expect(used).toBe(26.5);
+    expect(sessionsRemaining(36, used)).toBe(9.5);
+    const email = buildPackageUpdate({ ...pkg, sessions_total: 36, sessions_used: used }, ["serve"], []);
+    expect(email.text).toContain("9.5 sessions remaining");
   });
   it("marks a package completed, expired, paused or cancelled", () => {
     const p = { status: "active", sessions_total: 12, expires_on: "2027-06-17" };

@@ -45,6 +45,7 @@ const App = () => (
             <Route path="/book/success" element={<BookSuccess />} />
             <Route path="/book/:slug" element={<BookMeetingType />} />
             <Route path="/gift-cards" element={<GiftCards />} />
+            <Route path="/admin" element={<GiftCardsAdmin />} />
             <Route path="/gift-cards/admin" element={<GiftCardsAdmin />} />
             <Route path="/gift-cards/order/:token" element={<GiftCardOrder />} />
             <Route path="/auth" element={<Auth />} />

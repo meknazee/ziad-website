@@ -79,6 +79,7 @@ export type Database = {
           coach_notes: string
           created_at: string
           expires_on: string | null
+          fractional_sessions_used: number
           id: string
           last_update_email_id: string | null
           last_update_sent_at: string | null
@@ -102,6 +103,7 @@ export type Database = {
           coach_notes?: string
           created_at?: string
           expires_on?: string | null
+          fractional_sessions_used?: number
           id?: string
           last_update_email_id?: string | null
           last_update_sent_at?: string | null
@@ -124,6 +126,7 @@ export type Database = {
           coach_notes?: string
           created_at?: string
           expires_on?: string | null
+          fractional_sessions_used?: number
           id?: string
           last_update_email_id?: string | null
           last_update_sent_at?: string | null
@@ -271,6 +274,13 @@ export type Database = {
             foreignKeyName: "package_sessions_package_id_fkey"
             columns: ["package_id"]
             isOneToOne: false
+            referencedRelation: "admin_package_book"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "package_sessions_package_id_fkey"
+            columns: ["package_id"]
+            isOneToOne: false
             referencedRelation: "client_packages"
             referencedColumns: ["id"]
           },
@@ -322,7 +332,47 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      admin_package_book: {
+        Row: {
+          amount_cents: number | null
+          category: string | null
+          client_email: string | null
+          client_name: string | null
+          client_phone: string | null
+          coach_notes: string | null
+          created_at: string | null
+          effective_status: string | null
+          expires_on: string | null
+          fractional_sessions_used: number | null
+          id: string | null
+          last_update_email_id: string | null
+          last_update_sent_at: string | null
+          package_name: string | null
+          payment_method: string | null
+          player_name: string | null
+          purchased_on: string | null
+          session_minutes: number | null
+          sessions_remaining: number | null
+          sessions_total: number | null
+          sessions_used: number | null
+          sessions_used_at_start: number | null
+          status: string | null
+          upcoming_focus: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
+      admin_package_summary: {
+        Row: {
+          active_packages: number | null
+          active_sessions_remaining: number | null
+          amount_cents: number | null
+          clients: number | null
+          packages: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       create_gift_card:

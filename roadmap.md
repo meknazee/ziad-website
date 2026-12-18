@@ -7,3 +7,7 @@
 - [ ] Deploy and verify admin-only payment confirmation and Resend sending, duplicate prevention, and receipt retry controls.
 - [x] Add Coach Z's avatar to the printable gift card and terms & conditions (incl. court and coach availability) to the receipt email.
 - [ ] Redeploy gift-card-email so emailed cards get the final spacing (deploy failed with a platform internal error on 2026-12-15; the earlier deploy already has the avatar and terms).
+
+- [x] Import and reconcile all 23 spreadsheet packages, preserving half-session usage and original dates.
+- [ ] Finish the unified admin package view, session tracking and review-before-send controls.
+- [ ] Verify the dashboard and deploy the session-update email service; no real client emails during setup.

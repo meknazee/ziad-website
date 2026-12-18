@@ -41,8 +41,8 @@ export const validUntil = (purchasedOn: string, months: number): string =>
 
 export const today = (): string => format(new Date(), "yyyy-MM-dd");
 
-export const sessionsUsed = (p: Pick<ClientPackage, "sessions_used_at_start" | "package_sessions">): number =>
-  p.sessions_used_at_start + p.package_sessions.length;
+export const sessionsUsed = (p: Pick<ClientPackage, "sessions_used_at_start" | "package_sessions"> & { fractional_sessions_used?: number }): number =>
+  p.sessions_used_at_start + (p.fractional_sessions_used ?? 0) + p.package_sessions.length;
 
 export const remainingSessions = (p: ClientPackage): number => sessionsRemaining(p.sessions_total, sessionsUsed(p));
 
@@ -87,7 +87,7 @@ export const packageFormSchema = z.object({
   category: z.enum(["private", "clinic", "masterclass", "custom"]),
   session_minutes: z.coerce.number().int().min(15, "session length must be 15–240 minutes").max(240, "session length must be 15–240 minutes"),
   sessions_total: z.coerce.number().int().min(1, "a package needs at least 1 session").max(200),
-  sessions_used_at_start: z.coerce.number().int().min(0),
+  sessions_used_at_start: z.coerce.number().min(0),
   amount: z.coerce.number().min(0, "amount can't be negative").max(100000),
   payment_method: z.string().max(30),
   purchased_on: day,

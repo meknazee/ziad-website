@@ -47,7 +47,7 @@ Deno.serve(async (req) => {
     const connectionKey = Deno.env.get("RESEND_API_KEY");
     if (!key || !connectionKey) return json({ error: "email sending is not configured" }, 503);
     const update = buildPackageUpdate(
-      { ...pkg, sessions_used: pkg.sessions_used_at_start + (count ?? 0) }, workedOn, upcoming,
+      { ...pkg, sessions_used: pkg.sessions_used_at_start + (pkg.fractional_sessions_used ?? 0) + (count ?? 0) }, workedOn, upcoming,
     );
     const response = await fetch("https://connector-gateway.lovable.dev/resend/emails", {
       method: "POST",

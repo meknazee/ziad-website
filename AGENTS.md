@@ -13,3 +13,7 @@
 ## Email
 - Authentication emails use the scaffolded managed `auth-email-hook` and SDK handler; redeploy it after template edits. Why: the platform owns caller verification and delivery, not a local queue.
 - Keep auth email copy lowercase and styles aligned with the site, with a white Body and web-safe font fallbacks. Why: email clients need a consistent, readable brand presentation.
+
+## Client book of business
+- Keep the admin package UI in `src/components/admin`, with session balances and summaries computed by security-invoker views so counts cover every record without bypassing admin access.
+- Combine whole imported usage, fractional imported usage and logged sessions in every balance and email calculation; legacy whole-session fields stay compatible.

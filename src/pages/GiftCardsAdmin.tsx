@@ -9,6 +9,8 @@ import { toast } from "@/hooks/use-toast";
 import { describeLessons, formatUsd } from "@/lib/gift-cards";
 import type { Tables, TablesUpdate } from "@/integrations/supabase/types";
 
+import PackageBook from "@/components/admin/PackageBook";
+
 type Card = Tables<"gift_cards">;
 
 const statusLabel = (c: Card) => {
@@ -31,6 +33,7 @@ const GiftCardsAdmin = () => {
   const qc = useQueryClient();
   const [params, setParams] = useSearchParams();
   const q = params.get("q") ?? "";
+  const packagesTab = params.get("tab") !== "gift-cards";
 
   const { data: isAdmin, isLoading: roleLoading } = useQuery({
     queryKey: ["is-admin", user?.id],
@@ -89,7 +92,7 @@ const GiftCardsAdmin = () => {
   if (!user) {
     return (
       <Shell>
-        <h1 className="font-display text-4xl">gift cards</h1>
+        <h1 className="font-display text-4xl">coach z’s dashboard</h1>
         <p className="mt-4 text-muted-foreground">this list is for coach z. sign in to see it.</p>
         <Link
           to="/auth?redirect=/gift-cards/admin"
@@ -104,7 +107,7 @@ const GiftCardsAdmin = () => {
   if (!isAdmin) {
     return (
       <Shell>
-        <h1 className="font-display text-4xl">gift cards</h1>
+        <h1 className="font-display text-4xl">coach z’s dashboard</h1>
         <p className="mt-4 text-muted-foreground">
           you're signed in as {user.email}, which doesn't have access to this list.
         </p>
@@ -128,7 +131,7 @@ const GiftCardsAdmin = () => {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="text-xs uppercase tracking-[0.2em] text-accent">coach z only</span>
-          <h1 className="mt-2 font-display text-4xl">gift cards</h1>
+          <h1 className="mt-2 font-display text-4xl">coach z’s dashboard</h1>
         </div>
         <div className="flex items-center gap-3">
           <input
@@ -154,6 +157,10 @@ const GiftCardsAdmin = () => {
         </div>
       </div>
 
+      <div className="mt-8 flex gap-2 border-b border-border pb-4" aria-label="dashboard sections">
+        {[['packages', 'packages & clients'], ['gift-cards', 'gift cards']].map(([tab, label]) => <button key={tab} type="button" aria-pressed={packagesTab === (tab === 'packages')} className={`${btn} ${packagesTab === (tab === 'packages') ? 'bg-primary text-primary-foreground hover:bg-primary/90' : ''}`} onClick={() => setParams(prev => { const next = new URLSearchParams(prev); next.set('tab', tab); next.delete('q'); next.delete('page'); return next; }, { replace: true })}>{label}</button>)}
+      </div>
+      {packagesTab ? <PackageBook /> : <>
       {isLoading && <Loader2 className="mx-auto mt-16 h-6 w-6 animate-spin text-muted-foreground" />}
       {isError && <p className="mt-10 text-destructive">couldn't load the gift cards. refresh to try again.</p>}
       {cards && shown.length === 0 && (
@@ -252,6 +259,7 @@ const GiftCardsAdmin = () => {
           );
         })}
       </ul>
+      </>}
     </Shell>
   );
 };

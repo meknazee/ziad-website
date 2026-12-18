@@ -29,6 +29,20 @@
       "when": 1797531778087,
       "tag": "0003_client_packages",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797592671489,
+      "tag": "0004_package_fractional_session_balances",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797592741289,
+      "tag": "0005_admin_package_book_views",
+      "breakpoints": true
     }
   ]
 }
