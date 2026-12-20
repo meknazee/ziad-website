@@ -9,5 +9,6 @@
 - [ ] Redeploy gift-card-email so emailed cards get the final spacing (deploy failed with a platform internal error on 2026-12-15; the earlier deploy already has the avatar and terms).
 
 - [x] Import and reconcile all 23 spreadsheet packages, preserving half-session usage and original dates.
-- [ ] Finish the unified admin package view, session tracking and review-before-send controls.
-- [ ] Verify the dashboard and deploy the session-update email service; no real client emails during setup.
+- [x] Finish the unified admin package view, session tracking and review-before-send controls.
+- [x] Verify the signed-in dashboard, fractional balances, session logging/undo, desktop/mobile layouts and review-before-send flow; deploy package-update-email and verify admin validation. No real client emails sent during setup.
+- [ ] Confirm the first reviewed session-update email arrives in the recipient's inbox; waits for Coach Z's explicit send.

@@ -77,7 +77,7 @@ function PackageEditor({ pkg, close, refresh }: { pkg: Book | null; close: () =>
   const save = useMutation({ mutationFn: async () => {
     const parsed = packageFormSchema.safeParse(values); if (!parsed.success) throw new Error(parsed.error.issues[0].message);
     const { amount, sessions_used_at_start: used, ...rest } = parsed.data;
-    const payload: TablesInsert<"client_packages"> = { ...rest, amount_cents: Math.round(amount * 100), sessions_used_at_start: Math.floor(used), fractional_sessions_used: used - Math.floor(used), expires_on: rest.expires_on || null };
+    const payload: TablesInsert<"client_packages"> = { ...rest, client_name: parsed.data.client_name, client_email: parsed.data.client_email, package_name: parsed.data.package_name, sessions_total: parsed.data.sessions_total, amount_cents: Math.round(amount * 100), sessions_used_at_start: Math.floor(used), fractional_sessions_used: used - Math.floor(used), expires_on: rest.expires_on || null };
     const { error } = pkg ? await supabase.from("client_packages").update(payload).eq("id", pkg.id) : await supabase.from("client_packages").insert(payload);
     if (error) throw error;
   }, onSuccess: () => { refresh(); close(); }, onError: (e: Error) => setError(e.message) });

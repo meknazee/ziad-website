@@ -142,6 +142,7 @@ const GiftCardsAdmin = () => {
                   const next = new URLSearchParams(prev);
                   if (e.target.value) next.set("q", e.target.value);
                   else next.delete("q");
+                  next.delete("page");
                   return next;
                 },
                 { replace: true },
