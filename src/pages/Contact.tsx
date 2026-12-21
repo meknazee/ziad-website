@@ -1,6 +1,7 @@
 import { Mail, MapPin, ArrowRight } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { InquiryForm } from "@/components/InquiryForm";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
 import portrait from "@/assets/coach-ziad-portrait.jpg";
 
 const CAL_URL = "https://cal.com/coach-ziad";
@@ -34,11 +35,11 @@ const Contact = () => {
           contact
         </span>
         <h1 className="mt-4 font-display text-5xl md:text-6xl leading-[1] max-w-2xl">
-          let's get <span className="italic text-accent">you on court</span>
+          Let's get <span className="text-accent">you on court</span>
         </h1>
         <p className="mt-6 max-w-xl text-lg text-muted-foreground leading-relaxed">
-          send a quick note about your game and goals, or book a slot straight into my calendar —
-          i'll confirm within a day.
+          Send a quick note about your game and goals, or book a slot straight into my calendar —
+          I'll confirm within a day.
         </p>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.3fr] items-start">
@@ -63,12 +64,17 @@ const Contact = () => {
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
                   <Icon className="h-4 w-4" strokeWidth={2} />
                 </span>
-                <div>
+                <div className="flex-1 min-w-0">
                   <div className="text-xs uppercase tracking-widest text-muted-foreground">
                     {label}
                   </div>
-                  <div className="font-medium">{value}</div>
+                  <div className="font-medium truncate">{value}</div>
                 </div>
+                {label === "email" && (
+                  <div onClick={(e) => e.preventDefault()}>
+                    <CopyEmailButton />
+                  </div>
+                )}
               </div>
             );
             return href ? (

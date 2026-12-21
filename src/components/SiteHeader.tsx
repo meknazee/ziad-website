@@ -10,8 +10,8 @@ const links = [
   { to: "/contact", label: "Contact" },
   { to: "/services", label: "Services" },
   { to: "/packages", label: "Packages" },
-  { to: "/playbook", label: "playbook" },
-  { to: "/gift-cards", label: "gift cards" },
+  { to: "/playbook", label: "Playbook" },
+  { to: "/gift-cards", label: "Gift Cards" },
 ];
 
 export const SiteHeader = () => {
@@ -26,10 +26,12 @@ export const SiteHeader = () => {
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link to="/" className="flex items-center gap-2 font-display text-xl tracking-tight">
+        <Link to="/" className="flex items-center gap-2.5 font-display text-2xl font-bold uppercase tracking-wide">
           <CoachAvatar size="sm" />
-          coach z
-          <span className="text-muted-foreground font-sans text-xs ml-1 hidden sm:inline">/ tennis coach</span>
+          <span>Coach Z</span>
+          <span className="hidden sm:inline font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground border-l border-border pl-2.5">
+            Tennis Coach
+          </span>
         </Link>
         <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm whitespace-nowrap">
           {links.map((l) => (
@@ -47,10 +49,10 @@ export const SiteHeader = () => {
           <button
             type="button"
             onClick={() => openCal()}
-            className={`rounded-full px-5 py-2 transition-all duration-300 ${
+            className={`rounded-md border-2 px-5 py-2 text-xs font-bold uppercase tracking-[0.14em] transition-all duration-200 hover:-translate-y-0.5 ${
               emphasize
-                ? "bg-accent text-accent-foreground shadow-md scale-105"
-                : "bg-foreground text-background hover:bg-foreground/90"
+                ? "border-accent bg-accent text-accent-foreground shadow-md"
+                : "border-foreground bg-foreground text-background hover:bg-foreground/90"
             }`}
           >
             Book a Session

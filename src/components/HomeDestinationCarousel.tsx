@@ -12,40 +12,40 @@ import { cn } from "@/lib/utils";
 
 const destinations = [
   {
-    eyebrow: "train with coach z",
-    title: "services",
-    description: "private coaching, group sessions, clinics and focused work for every stage of your game.",
-    cta: "explore services",
+    eyebrow: "Train with Coach Z",
+    title: "Services",
+    description: "Private coaching, group sessions, clinics, and focused work for every stage of your game.",
+    cta: "Explore Services",
     to: "/services",
     image: serveShot,
     imagePosition: "object-[52%_38%] md:object-[center_42%]",
     alt: "coach ziad serving on court",
   },
   {
-    eyebrow: "choose your commitment",
-    title: "packages",
-    description: "compare session lengths, pricing and perks, then choose the package that fits your goals.",
-    cta: "view packages",
+    eyebrow: "Choose Your Commitment",
+    title: "Packages",
+    description: "Compare session lengths, pricing, and perks, then choose the package that fits your goals.",
+    cta: "View Packages",
     to: "/packages",
     image: tennisCourts,
     imagePosition: "object-center",
     alt: "tennis courts in mclean, virginia",
   },
   {
-    eyebrow: "train like a pro",
-    title: "playbook",
-    description: "proven methods for building strength, endurance and skill — and taking your game to the next level.",
-    cta: "open the playbook",
+    eyebrow: "Train Like a Pro",
+    title: "Playbook",
+    description: "Proven methods for building strength, endurance, and skill — and taking your game to the next level.",
+    cta: "Open the Playbook",
     to: "/playbook",
     image: academyShot,
     imagePosition: "object-[58%_center] md:object-center",
     alt: "coach ziad teaching on court",
   },
   {
-    eyebrow: "start the conversation",
-    title: "contact",
-    description: "tell coach z about your game, your schedule and what you want to accomplish next.",
-    cta: "get in touch",
+    eyebrow: "Start the Conversation",
+    title: "Contact",
+    description: "Tell Coach Z about your game, your schedule, and what you want to accomplish next.",
+    cta: "Get in Touch",
     to: "/contact",
     image: coachZiad,
     imagePosition: "object-[center_24%]",
@@ -141,17 +141,17 @@ export const HomeDestinationCarousel = () => {
                     selectedIndex === index ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
                   )}
                 >
-                  <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
+                  <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-accent">
                     <span className="h-px w-9 bg-accent" />
                     {destination.eyebrow}
                   </p>
-                  <h2 className="mt-5 font-display text-6xl leading-none text-foreground sm:text-7xl md:text-8xl">
+                  <h2 className="mt-4 font-display text-6xl leading-[0.94] text-foreground sm:text-7xl md:text-8xl">
                     {destination.title}
                   </h2>
                   <p className="mt-5 max-w-md text-base leading-relaxed text-foreground/80 sm:text-lg">
                     {destination.description}
                   </p>
-                  <Button asChild size="lg" className="mt-8 rounded-full px-7">
+                  <Button asChild size="lg" className="mt-8 rounded-md px-7 text-xs font-bold uppercase tracking-[0.14em]">
                     <Link to={destination.to}>
                       {destination.cta}
                       <ArrowRight aria-hidden="true" />

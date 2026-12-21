@@ -4,50 +4,51 @@
 
 /*
   Coach Z design system
-  Editorial, tennis-forward: warm off-white background, deep court green,
-  clay orange accent. Fraunces display + Inter body.
+  Athletic editorial, tennis-forward: warm chalk off-white background, deep court green,
+  clay orange accent, crisp court-line geometry. Barlow Condensed uppercase display + Barlow body.
   All colors HSL.
 */
 
 @layer base {
   :root {
-    /* Warm off-white background, deep court foreground */
-    --background: 45 33% 97%;
-    --foreground: 150 15% 14%;
+    /* Warm chalk background, deep court ink foreground */
+    --background: 60 25% 98%;
+    --foreground: 152 24% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 150 15% 14%;
+    --card-foreground: 152 24% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 150 15% 14%;
+    --popover-foreground: 152 24% 11%;
 
     /* Deep court green */
-    --primary: 155 35% 24%;
-    --primary-foreground: 45 33% 97%;
+    --primary: 155 42% 20%;
+    --primary-foreground: 60 25% 98%;
 
     /* Warm sand */
     --secondary: 42 28% 92%;
-    --secondary-foreground: 150 18% 18%;
+    --secondary-foreground: 152 24% 14%;
 
     --muted: 42 25% 94%;
-    --muted-foreground: 150 8% 38%;
+    --muted-foreground: 152 10% 36%;
 
-    /* Clay orange — the italic highlight */
-    --accent: 18 70% 52%;
-    --accent-foreground: 45 33% 97%;
+    /* Clay orange — sharp athletic accent */
+    --accent: 17 78% 50%;
+    --accent-foreground: 60 25% 98%;
 
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 42 18% 86%;
-    --input: 42 18% 86%;
-    --ring: 155 35% 24%;
+    --border: 50 14% 84%;
+    --input: 50 14% 84%;
+    --ring: 155 42% 20%;
 
     --radius: 0.5rem;
 
     /* Custom tennis tokens */
-    --court: 155 35% 24%;
-    --clay: 18 70% 52%;
+    --court: 155 42% 20%;
+    --court-line: 155 28% 22%;
+    --clay: 17 78% 50%;
     --clay-soft: 22 65% 88%;
 
     --gradient-clay: linear-gradient(135deg, hsl(var(--clay)), hsl(155 30% 30%));
@@ -126,9 +127,10 @@
   }
 
   h1, h2, h3, h4 {
-    @apply font-display;
-    font-weight: 500;
-    letter-spacing: -0.02em;
+    @apply font-display uppercase;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 0.98;
   }
 }
 

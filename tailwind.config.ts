@@ -65,8 +65,8 @@ export default {
 				}
 			},
 			fontFamily: {
-				'display': ['Fraunces', 'Georgia', 'serif'],
-				'sans': ['Inter', 'system-ui', 'sans-serif'],
+				'display': ['"Barlow Condensed"', '"Arial Narrow"', 'system-ui', 'sans-serif'],
+				'sans': ['Barlow', 'system-ui', 'sans-serif'],
 			},
 			boxShadow: {
 				'court': '0 30px 80px -30px hsl(var(--court) / 0.45)',

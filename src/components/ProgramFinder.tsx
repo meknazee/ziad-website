@@ -19,20 +19,20 @@ const Card = ({
     <button
       type="button"
       onClick={onClick}
-      className={`mt-6 inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition ${
+      className={`mt-6 inline-flex items-center justify-center gap-2 rounded-md border-2 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] transition hover:-translate-y-0.5 ${
         action === "book"
-          ? "bg-accent text-accent-foreground hover:opacity-90"
-          : "bg-foreground text-background hover:bg-foreground/90"
+          ? "border-accent bg-accent text-accent-foreground hover:opacity-95"
+          : "border-foreground bg-foreground text-background hover:bg-foreground/90"
       }`}
     >
       {action === "book" ? (
         <>
           <CalendarCheck className="h-4 w-4" />
-          schedule {program.title}
+          Schedule {program.title}
         </>
       ) : (
         <>
-          apply — {program.title}
+          Apply — {program.title}
           <ArrowRight className="h-4 w-4" />
         </>
       )}
@@ -45,22 +45,22 @@ export const ProgramFinder = ({ onApply }: { onApply?: (slug: string) => void })
 
   return (
     <section id="programs" className="mx-auto max-w-6xl px-6 py-20 scroll-mt-24">
-      <span className="text-xs uppercase tracking-[0.3em] text-accent font-semibold">
-        step two
+      <span className="text-xs uppercase tracking-[0.24em] text-accent font-bold">
+        Step Two
       </span>
       <h2 className="mt-3 font-display text-4xl md:text-5xl leading-tight max-w-2xl">
-        which program is <span className="italic text-accent">right for you</span>?
+        Which program is <span className="text-accent">right for you</span>?
       </h2>
       <p className="mt-5 max-w-xl text-muted-foreground leading-relaxed">
-        two ways to train with me: book time on court, or onboard as an athlete in the working
-        athlete program.
+        Two ways to train with me: book time on court, or onboard as an athlete in the Working
+        Athlete Program.
       </p>
 
       <div className="mt-12">
         <div className="flex items-baseline gap-3">
-          <h3 className="font-display text-2xl">on court</h3>
+          <h3 className="font-display text-3xl">On Court</h3>
           <span className="text-xs uppercase tracking-widest text-muted-foreground">
-            book a time
+            Book a Time
           </span>
         </div>
         <div className="mt-5 grid gap-6 md:grid-cols-3">
@@ -72,9 +72,9 @@ export const ProgramFinder = ({ onApply }: { onApply?: (slug: string) => void })
 
       <div className="mt-14">
         <div className="flex items-baseline gap-3">
-          <h3 className="font-display text-2xl">the working athlete program</h3>
+          <h3 className="font-display text-3xl">The Working Athlete Program</h3>
           <span className="text-xs uppercase tracking-widest text-muted-foreground">
-            athlete onboarding
+            Athlete Onboarding
           </span>
         </div>
         <div className="mt-5 grid gap-6 md:grid-cols-3">
