@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, Lock, Sparkles } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { SESPillarsChart } from "@/components/SES/SESPillarsChart";
 
-const PLAYBOOK_URL = "https://coachz-athletelibrary.lovable.app";
+const PLAYBOOK_URL = "https://pow-athlete-playbook.lovable.app";
 
 type ProgramStatus = "featured" | "active" | "in-review" | "coming-soon";
 
