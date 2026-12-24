@@ -11,6 +11,8 @@ import { CalInline } from "@/components/CalInline";
 import { InquiryForm } from "@/components/InquiryForm";
 import { openCal } from "@/lib/cal";
 
+const HERO_HEADLINE = "TRAIN WITH STRUCTURE. COMPETE TO WIN.";
+
 const Home = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -41,8 +43,11 @@ const Home = () => {
                 McLean · Tysons Corner · Greater DC
               </p>
 
-              <h1 className="mt-5 font-display text-5xl sm:text-6xl lg:text-8xl leading-[0.94] tracking-tight text-foreground">
-                TRAIN WITH STRUCTURE. COMPETE TO WIN.
+              <h1
+                key={HERO_HEADLINE}
+                className="mt-5 font-display text-5xl sm:text-6xl lg:text-8xl leading-[0.94] tracking-tight text-foreground"
+              >
+                {HERO_HEADLINE}
               </h1>
 
               <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-muted-foreground">
