@@ -42,9 +42,7 @@ const Home = () => {
               </p>
 
               <h1 className="mt-5 font-display text-5xl sm:text-6xl lg:text-8xl leading-[0.94] tracking-tight text-foreground">
-                Coach Z.{" "}
-                <span className="text-primary">Train with structure.</span>{" "}
-                <span className="text-accent">Compete to win.</span>
+                TRAIN WITH STRUCTURE. COMPETE TO WIN.
               </h1>
 
               <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-muted-foreground">
