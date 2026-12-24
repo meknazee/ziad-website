@@ -97,6 +97,7 @@
     --ring: 150 30% 70%;
 
     --court: 150 30% 70%;
+    --court-line: 150 30% 70%;
     --clay: 18 75% 58%;
 
     --shadow-court: 0 30px 80px -30px hsl(0 0% 0% / 0.6);

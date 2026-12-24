@@ -41,7 +41,7 @@ const Home = () => {
                 McLean · Tysons Corner · Greater DC
               </p>
 
-              <h1 className="mt-5 font-display text-6xl sm:text-7xl lg:text-8xl leading-[0.94] tracking-tight text-foreground">
+              <h1 className="mt-5 font-display text-5xl sm:text-6xl lg:text-8xl leading-[0.94] tracking-tight text-foreground">
                 Coach Z.{" "}
                 <span className="text-primary">Train with structure.</span>{" "}
                 <span className="text-accent">Compete to win.</span>

@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Refresh the website with bold condensed uppercase headlines and a homepage court-blueprint background; verify desktop, tablet, mobile, navigation, and email-copy controls.
 - [x] Set up managed email infrastructure, scaffold branded auth emails and deploy the auth email hook for notify.coachziad.com.
 - [x] Simplify the almost-there page to payment instructions only; remove the request to save its link.
 - [ ] Verify the automatic receipt and attached printable-card email, then add the buyer delivery notice.

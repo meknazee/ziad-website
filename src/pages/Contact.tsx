@@ -60,28 +60,26 @@ const Contact = () => {
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {details.map(({ icon: Icon, label, value, href }) => {
             const inner = (
-              <div className="flex items-center gap-4 rounded-xl border border-border bg-card px-5 py-4 transition-colors hover:border-accent">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
+              <div className="flex flex-wrap items-center gap-4 rounded-xl border border-border bg-card px-5 py-4 transition-colors hover:border-accent">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                   <Icon className="h-4 w-4" strokeWidth={2} />
                 </span>
                 <div className="flex-1 min-w-0">
                   <div className="text-xs uppercase tracking-widest text-muted-foreground">
                     {label}
                   </div>
-                  <div className="font-medium truncate">{value}</div>
+                  <div className="font-medium break-words">
+                    {href ? <a href={href} className="hover:underline">{value}</a> : value}
+                  </div>
                 </div>
                 {label === "email" && (
-                  <div onClick={(e) => e.preventDefault()}>
+                  <div className="w-full">
                     <CopyEmailButton />
                   </div>
                 )}
               </div>
             );
-            return href ? (
-              <a key={label} href={href} className="block">
-                {inner}
-              </a>
-            ) : (
+            return (
               <div key={label}>{inner}</div>
             );
           })}
