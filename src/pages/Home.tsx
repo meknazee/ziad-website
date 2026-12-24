@@ -51,8 +51,8 @@ const Home = () => {
               </h1>
 
               <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-muted-foreground">
-                Professional tennis coaching for young athletes and adult enthusiasts in the DMV
-                area — private lessons, live ball &amp; doubles clinics, and the Working Athlete
+                Professional tennis coach for young athletes and adult enthusiasts in Northern
+                Virginia — private lessons, live ball &amp; doubles clinics, and the Working Athlete
                 Playbook.
               </p>
 
